@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoteGenius AI 📚 — Learn Smarter. Create Better Notes. Study Faster.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <!-- Markdown parser & PDF export -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button id="menuToggle" class="icon-btn" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="brand-inline">
+        <span>NoteGenius AI 📚</span>
+      </div>
+      <button id="themeToggleMobile" class="icon-btn" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </header>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-book-open-reader"></i></div>
+        <div>
+          <h1>NoteGenius AI 📚</h1>
+          <p>Study Smarter</p>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-section="dashboard">
+          <i class="fa-solid fa-house"></i> <span>Home Dashboard</span>
+        </button>
+        <button class="nav-item" data-section="generator">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> <span>AI Notes Generator</span>
+        </button>
+        <button class="nav-item" data-section="simplify">
+          <i class="fa-solid fa-lightbulb"></i> <span>Simplify Concepts</span>
+        </button>
+        <button class="nav-item" data-section="summarizer">
+          <i class="fa-solid fa-file-lines"></i> <span>Smart Summarizer</span>
+        </button>
+        <button class="nav-item" data-section="quiz">
+          <i class="fa-solid fa-circle-question"></i> <span>Quiz Generator</span>
+        </button>
+        <button class="nav-item" data-section="flashcards">
+          <i class="fa-solid fa-clone"></i> <span>AI Flashcards</span>
+        </button>
+        <button class="nav-item" data-section="my-notes">
+          <i class="fa-solid fa-folder-open"></i> <span>My Notes</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="aiStatusBadge" class="status-badge">
+          <i class="fa-solid fa-circle"></i> Checking AI...
+        </div>
+        <button id="themeToggle" class="theme-btn">
+          <i class="fa-solid fa-moon"></i> <span>Dark Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Toast Notification -->
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- 1. HOME DASHBOARD -->
+      <section id="section-dashboard" class="page-section active">
+        <div class="hero-card">
+          <div>
+            <span class="pill">Welcome back, Student 👋</span>
+            <h2>Learn Smarter. Create Better Notes. Study Faster.</h2>
+            <p>Generate structured exam notes, simplify tough concepts, summarize chapters, and test yourself with AI-powered quizzes and flashcards.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-jump="generator">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Create AI Notes
+              </button>
+              <button class="btn btn-secondary" data-jump="my-notes">
+                <i class="fa-solid fa-folder-open"></i> Open My Notes
+              </button>
+            </div>
+          </div>
+          <div class="hero-illustration">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="fa-solid fa-note-sticky"></i></div>
+            <div>
+              <h3 id="statTotalNotes">0</h3>
+              <p>Total Saved Notes</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="fa-solid fa-layer-group"></i></div>
+            <div>
+              <h3 id="statTotalSubjects">0</h3>
+              <p>Subject Categories</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon lavender"><i class="fa-solid fa-bolt"></i></div>
+            <div>
+              <h3 id="statAiTools">5</h3>
+              <p>Active AI Tools</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <h3><i class="fa-solid fa-rocket"></i> Quick Access to AI Tools</h3>
+            <div class="quick-tools">
+              <button class="quick-tile" data-jump="generator">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Notes Generator</span>
+              </button>
+              <button class="quick-tile" data-jump="simplify">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>Simplify Concept</span>
+              </button>
+              <button class="quick-tile" data-jump="summarizer">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Smart Summarizer</span>
+              </button>
+              <button class="quick-tile" data-jump="quiz">
+                <i class="fa-solid fa-circle-question"></i>
+                <span>Quiz Generator</span>
+              </button>
+              <button class="quick-tile" data-jump="flashcards">
+                <i class="fa-solid fa-clone"></i>
+                <span>AI Flashcards</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3><i class="fa-solid fa-tags"></i> Subject Categories</h3>
+            <div id="subjectChips" class="chip-list">
+              <p class="muted">No subjects yet. Save your first note to organize by subject.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h3><i class="fa-solid fa-clock-rotate-left"></i> Recently Created Notes</h3>
+            <button class="btn btn-text" data-jump="my-notes">View all <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+          <div id="recentNotesList" class="recent-list">
+            <p class="muted">No saved notes yet. Generate a note to see it here!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. AI NOTES GENERATOR -->
+      <section id="section-generator" class="page-section">
+        <div class="page-header">
+          <h2>AI Notes Generator</h2>
+          <p>Create structured, exam-ready notes with headings, definitions, examples, tables, and conclusions.</p>
+        </div>
+
+        <div class="card">
+          <form id="notesForm" class="form-grid">
+            <div class="form-group">
+              <label for="genSubject">Subject *</label>
+              <input id="genSubject" type="text" placeholder="e.g., Inorganic Chemistry, DBMS" required />
+            </div>
+            <div class="form-group">
+              <label for="genTopic">Topic *</label>
+              <input id="genTopic" type="text" placeholder="e.g., Crystal Field Theory" required />
+            </div>
+            <div class="form-group">
+              <label for="genLevel">Education Level</label>
+              <select id="genLevel">
+                <option value="High School">High School</option>
+                <option value="Undergraduate" selected>Undergraduate (College)</option>
+                <option value="Postgraduate">Postgraduate</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="genLength">Notes Length</label>
+              <select id="genLength">
+                <option value="Concise">Concise (Quick Revision)</option>
+                <option value="Detailed" selected>Detailed (Exam Prep)</option>
+                <option value="Comprehensive">Comprehensive (In-Depth)</option>
+              </select>
+            </div>
+            <div class="form-actions full-width">
+              <button type="submit" class="btn btn-primary" id="genSubmitBtn">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Notes
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="clearForm('notesForm', 'genOutputCard')">
+                <i class="fa-solid fa-eraser"></i> Clear
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="genOutputCard" class="card output-card hidden">
+          <div class="output-toolbar">
+            <h3 id="genOutputTitle">Generated Notes</h3>
+            <div class="toolbar-actions">
+              <button class="btn btn-secondary btn-sm" id="genSaveBtn"><i class="fa-solid fa-floppy-disk"></i> Save Note</button>
+              <button class="btn btn-secondary btn-sm" onclick="copyText('genOutputRaw')"><i class="fa-solid fa-copy"></i> Copy</button>
+              <button class="btn btn-secondary btn-sm" onclick="downloadPdf('genOutputRendered', document.getElementById('genTopic').value || 'notes')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+            </div>
+          </div>
+          <div id="genDemoBanner" class="demo-banner hidden"></div>
+          <div id="genOutputRendered" class="markdown-body"></div>
+          <textarea id="genOutputRaw" class="hidden"></textarea>
+        </div>
+      </section>
+
+      <!-- 3. SIMPLIFY CONCEPTS -->
+      <section id="section-simplify" class="page-section">
+        <div class="page-header">
+          <h2>Simplify Concepts</h2>
+          <p>Turn difficult academic topics into simple, step-by-step explanations with real-life analogies.</p>
+        </div>
+
+        <div class="card">
+          <form id="simplifyForm">
+            <div class="form-group">
+              <label for="simplifyInput">Enter a Difficult Concept *</label>
+              <textarea id="simplifyInput" rows="3" placeholder="e.g., Database Normalization (1NF, 2NF, 3NF) or Quantum Tunneling" required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="simplifySubmitBtn">
+                <i class="fa-solid fa-lightbulb"></i> Simplify Concept
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="clearForm('simplifyForm', 'simplifyOutputCard')">
+                <i class="fa-solid fa-eraser"></i> Clear
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="simplifyOutputCard" class="card output-card hidden">
+          <div class="output-toolbar">
+            <h3>Simplified Explanation</h3>
+            <div class="toolbar-actions">
+              <button class="btn btn-secondary btn-sm" id="simplifySaveBtn"><i class="fa-solid fa-floppy-disk"></i> Save Note</button>
+              <button class="btn btn-secondary btn-sm" onclick="copyText('simplifyOutputRaw')"><i class="fa-solid fa-copy"></i> Copy</button>
+              <button class="btn btn-secondary btn-sm" onclick="downloadPdf('simplifyOutputRendered', 'simplified-concept')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+            </div>
+          </div>
+          <div id="simplifyDemoBanner" class="demo-banner hidden"></div>
+          <div id="simplifyOutputRendered" class="markdown-body"></div>
+          <textarea id="simplifyOutputRaw" class="hidden"></textarea>
+        </div>
+      </section>
+
+      <!-- 4. SMART SUMMARIZER -->
+      <section id="section-summarizer" class="page-section">
+        <div class="page-header">
+          <h2>Smart Summarizer</h2>
+          <p>Paste a lengthy chapter or paragraph to get a short summary, key definitions, and exam revision notes.</p>
+        </div>
+
+        <div class="card">
+          <form id="summarizeForm">
+            <div class="form-group">
+              <label for="summarizeInput">Paste Long Text *</label>
+              <textarea id="summarizeInput" rows="6" placeholder="Paste your textbook paragraph, article, or lecture notes here..." required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="summarizeSubmitBtn">
+                <i class="fa-solid fa-file-lines"></i> Summarize Text
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="clearForm('summarizeForm', 'summarizeOutputCard')">
+                <i class="fa-solid fa-eraser"></i> Clear
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="summarizeOutputCard" class="card output-card hidden">
+          <div class="output-toolbar">
+            <h3>Smart Summary</h3>
+            <div class="toolbar-actions">
+              <button class="btn btn-secondary btn-sm" id="summarizeSaveBtn"><i class="fa-solid fa-floppy-disk"></i> Save Note</button>
+              <button class="btn btn-secondary btn-sm" onclick="copyText('summarizeOutputRaw')"><i class="fa-solid fa-copy"></i> Copy</button>
+              <button class="btn btn-secondary btn-sm" onclick="downloadPdf('summarizeOutputRendered', 'smart-summary')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+            </div>
+          </div>
+          <div id="summarizeDemoBanner" class="demo-banner hidden"></div>
+          <div id="summarizeOutputRendered" class="markdown-body"></div>
+          <textarea id="summarizeOutputRaw" class="hidden"></textarea>
+        </div>
+      </section>
+
+      <!-- 5. QUIZ GENERATOR -->
+      <section id="section-quiz" class="page-section">
+        <div class="page-header">
+          <h2>Quiz Generator</h2>
+          <p>Practice with AI-generated MCQs, instant grading, score calculation, and answer explanations.</p>
+        </div>
+
+        <div class="card">
+          <form id="quizForm" class="form-grid">
+            <div class="form-group">
+              <label for="quizTopic">Topic *</label>
+              <input id="quizTopic" type="text" placeholder="e.g., Computer Architecture" required />
+            </div>
+            <div class="form-group">
+              <label for="quizCount">Number of Questions</label>
+              <select id="quizCount">
+                <option value="5">5 Questions</option>
+                <option value="10" selected>10 Questions</option>
+                <option value="15">15 Questions</option>
+              </select>
+            </div>
+            <div class="form-actions full-width">
+              <button type="submit" class="btn btn-primary" id="quizSubmitBtn">
+                <i class="fa-solid fa-circle-question"></i> Generate Quiz
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="clearForm('quizForm', 'quizOutputCard')">
+                <i class="fa-solid fa-eraser"></i> Clear
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="quizOutputCard" class="card output-card hidden">
+          <div class="output-toolbar">
+            <h3>Practice Quiz</h3>
+            <span id="quizScoreBadge" class="pill hidden"></span>
+          </div>
+          <div id="quizDemoBanner" class="demo-banner hidden"></div>
+          <div id="quizContainer"></div>
+          <div class="form-actions">
+            <button id="submitQuizBtn" class="btn btn-primary hidden">
+              <i class="fa-solid fa-check-double"></i> Check Score
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. AI FLASHCARDS -->
+      <section id="section-flashcards" class="page-section">
+        <div class="page-header">
+          <h2>AI Flashcards</h2>
+          <p>Flip through interactive question-and-answer flashcards for fast active recall.</p>
+        </div>
+
+        <div class="card">
+          <form id="flashcardForm" class="form-grid">
+            <div class="form-group">
+              <label for="flashTopic">Topic *</label>
+              <input id="flashTopic" type="text" placeholder="e.g., Operating Systems" required />
+            </div>
+            <div class="form-group">
+              <label for="flashCount">Number of Cards</label>
+              <select id="flashCount">
+                <option value="4">4 Cards</option>
+                <option value="6" selected>6 Cards</option>
+                <option value="10">10 Cards</option>
+              </select>
+            </div>
+            <div class="form-actions full-width">
+              <button type="submit" class="btn btn-primary" id="flashSubmitBtn">
+                <i class="fa-solid fa-clone"></i> Generate Flashcards
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="clearForm('flashcardForm', 'flashOutputCard')">
+                <i class="fa-solid fa-eraser"></i> Clear
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="flashOutputCard" class="card output-card hidden">
+          <div id="flashDemoBanner" class="demo-banner hidden"></div>
+          <div class="flashcard-stage">
+            <div id="flashcardEl" class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <span class="card-label">QUESTION (Click to Flip)</span>
+                  <p id="flashFrontText"></p>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <span class="card-label">ANSWER</span>
+                  <p id="flashBackText"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flashcard-controls">
+            <button id="prevCardBtn" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+            <span id="cardCounter" class="pill">1 / 1</span>
+            <button id="nextCardBtn" class="btn btn-primary">Next <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. MY NOTES -->
+      <section id="section-my-notes" class="page-section">
+        <div class="page-header">
+          <h2>My Notes</h2>
+          <p>View, search, filter, edit, download as PDF, and delete your saved SQLite notes.</p>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <input id="notesSearch" type="text" placeholder="Search notes by title, topic, or keyword..." />
+            <select id="notesSubjectFilter">
+              <option value="all">All Subjects</option>
+            </select>
+            <button id="newNoteBtn" class="btn btn-primary">
+              <i class="fa-solid fa-plus"></i> New Note
+            </button>
+          </div>
+        </div>
+
+        <div id="notesGrid" class="notes-grid">
+          <div class="empty-state">
+            <i class="fa-solid fa-folder-open"></i>
+            <p>No saved notes yet.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Note View / Edit Modal -->
+  <div id="noteModal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeNoteModal()"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalTitle">Edit Note</h3>
+        <button class="icon-btn" onclick="closeNoteModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="modalNoteForm">
+        <input type="hidden" id="modalNoteId" />
+        <div class="form-group">
+          <label for="modalNoteTitle">Title *</label>
+          <input id="modalNoteTitle" type="text" required />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="modalNoteSubject">Subject *</label>
+            <input id="modalNoteSubject" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="modalNoteTopic">Topic *</label>
+            <input id="modalNoteTopic" type="text" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="modalNoteContent">Content (Markdown supported) *</label>
+          <textarea id="modalNoteContent" rows="10" required></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeNoteModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
